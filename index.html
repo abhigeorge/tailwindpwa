@@ -6,8 +6,7 @@
     <title>Tailwind CSS Boilerplate</title>
     <meta name="description" content="A responsive website with mobile navigation">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="preload" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"></noscript>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
         .offcanvas-transition {
             transition: transform 0.3s ease-in-out;
@@ -18,9 +17,16 @@
         .inactive-link {
             color: #6b7280;
         }
+        /* Toggle switch styles for Tailwind 4 compatibility */
+        .toggle-switch .dot {
+            transition: transform 0.3s ease;
+        }
+        .toggle-switch input:checked + div .dot {
+            transform: translateX(16px);
+        }
     </style>
 </head>
-<body>
+<body class="bg-green-100">
     <header>
         <!-- Sticky Top Header -->
         <div class="fixed top-0 left-0 z-40 w-full bg-white border-b border-gray-200">
@@ -84,9 +90,63 @@
             </button>
         </div>
         <div class="p-4 space-y-4 pt-16">
-            <a href="index.html" class="block text-gray-700 text-lg hover:text-blue-500 focus:outline-none focus:underline focus:text-blue-500 offcanvas-link py-3" data-page="index.html">Home</a>
-            <a href="about.html" class="block text-gray-700 text-lg hover:text-blue-500 focus:outline-none focus:underline focus:text-blue-500 offcanvas-link py-3" data-page="about.html">About</a>
-            <a href="contact.html" class="block text-gray-700 text-lg hover:text-blue-500 focus:outline-none focus:underline focus:text-blue-500 offcanvas-link py-3" data-page="contact.html">Contact</a>
+            <!-- Personal Information -->
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-gray-800">Personal information</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </div>
+            <div class="text-sm text-gray-500">My orders empty</div>
+
+            <!-- Promocodes & Gift Cards -->
+            <div class="flex items-center justify-between mt-4">
+                <span class="text-sm font-medium text-gray-800">Promocodes & gift cards</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </div>
+            <div class="text-sm text-gray-500">Promocodes Empty</div>
+
+            <!-- Onboarding -->
+            <div class="flex items-center justify-between mt-4">
+                <span class="text-sm font-medium text-gray-800">Onboarding</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </div>
+
+            <!-- Notifications -->
+            <div class="flex items-center justify-between mt-4">
+                <span class="text-sm font-medium text-gray-800">Notifications</span>
+                <label class="relative inline-flex items-center cursor-pointer toggle-switch">
+                    <input type="checkbox" class="sr-only" checked>
+                    <div class="inline-block h-6 w-11 bg-gray-200 rounded-full shadow-inner">
+                        <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition"></div>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Face ID -->
+            <div class="flex items-center justify-between mt-4">
+                <span class="text-sm font-medium text-gray-800">Face ID</span>
+                <label class="relative inline-flex items-center cursor-pointer toggle-switch">
+                    <input type="checkbox" class="sr-only" checked>
+                    <div class="inline-block h-6 w-11 bg-gray-200 rounded-full shadow-inner">
+                        <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition"></div>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Support Center -->
+            <div class="mt-4">
+                <a href="#" class="text-sm font-medium text-gray-800">Support center</a>
+            </div>
+
+            <!-- Sign Out -->
+            <div class="mt-4">
+                <a href="#" class="text-sm font-medium text-red-500">Sign out</a>
+            </div>
         </div>
     </div>
 
